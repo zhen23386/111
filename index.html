@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>光影迪士尼 · 经典动画电影图鉴</title>
+  <!-- 外部样式文件 -->
+  <link rel="stylesheet" href="期末.css">
+  <!-- 背景音乐文件（预加载，同时供发布抓取） -->
+  <link rel="preload" as="audio" href="音乐/春日剪影.mp3">
+</head>
+<body>
+
+  <!-- ===== 页头：Logo + 标语 + 导航 ===== -->
+  <header class="site-header">
+    <div class="nav-wrap">
+      <div class="brand">
+        <div class="logo">🏰 光影迪士尼</div>
+        <p class="slogan">在童话里遇见光</p>
+      </div>
+      <nav id="mainNav">
+        <button class="nav-btn active" data-view="home">首页</button>
+        <button class="nav-btn" data-view="timeline">影史时间线</button>
+        <button class="nav-btn" data-view="rank">经典排行</button>
+        <button class="nav-btn" data-view="watchlist">观影清单</button>
+        <button class="nav-btn" data-view="play">趣味互动</button>
+        <button class="nav-btn" data-view="about">关于本站</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ===== 首页视图 ===== -->
+    <section id="view-home" class="view active">
+
+      <div class="hero">
+        <h1>迪士尼经典动画电影图鉴</h1>
+        <p>为喜欢动画与童话的同学整理的一份电影清单。按类型挑片，点开任意一部，
+           就能看到完整剧情介绍、主要人物档案与经典台词。</p>
+      </div>
+
+      <!-- 分类筛选栏 -->
+      <div class="filter-bar" id="filterBar">
+        <button class="filter-btn active" data-category="all">全部</button>
+        <button class="filter-btn" data-category="fairy">冰雪童话</button>
+        <button class="filter-btn" data-category="adventure">冒险成长</button>
+        <button class="filter-btn" data-category="music">音乐歌舞</button>
+        <button class="filter-btn" data-category="comedy">喜剧治愈</button>
+      </div>
+
+      <!-- 电影卡片网格 -->
+      <div class="movie-grid" id="movieGrid"></div>
+
+      <!-- 迪士尼冷知识 -->
+      <div class="fact-section">
+        <h2>迪士尼冷知识</h2>
+        <div class="fact-grid">
+          <div class="fact-card">
+            <span class="fact-icon">🎞️</span>
+            <h3>第一部动画长片</h3>
+            <p>《白雪公主》1937 年上映，是电影史上第一部长篇动画，当时被同行叫作“迪士尼的蠢事”。</p>
+          </div>
+          <div class="fact-card">
+            <span class="fact-icon">🖥️</span>
+            <h3>第一部全 CG 电影</h3>
+            <p>《玩具总动员》1995 年全程用电脑渲染，整部片子渲染耗时超过 80 万机时。</p>
+          </div>
+          <div class="fact-card">
+            <span class="fact-icon">🎵</span>
+            <h3>会“唱歌”的动画</h3>
+            <p>从《小美人鱼》开始，迪士尼把角色唱歌变成剧情的一部分，而不是插播。</p>
+          </div>
+          <div class="fact-card">
+            <span class="fact-icon">🏰</span>
+            <h3>片头城堡的原型</h3>
+            <p>经典片头城堡参考了德国新天鹅堡，之后每一次升级都保留了这座城堡的轮廓。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 影史时间线视图 ===== -->
+    <section id="view-timeline" class="view">
+      <div class="section-title">
+        <h1>迪士尼影史时间线</h1>
+        <p>从 1937 年第一部长片到 2020 年的《心灵奇旅》，横向拖开这条时间带，看迪士尼动画九十多年走过的脚印。</p>
+      </div>
+
+      <div class="tl-wrap">
+        <button class="tl-nav tl-prev" id="tlPrev" title="往前看">‹</button>
+        <button class="tl-nav tl-next" id="tlNext" title="往后看">›</button>
+        <div class="tl-scroll" id="tlScroll">
+          <div class="tl-track" id="timelineList"></div>
+        </div>
+        <div class="tl-progress"><span id="tlProgress"></span></div>
+      </div>
+      <p class="tl-hint">💡 按住左右拖动，或用滚轮横向翻看；点任意一部进入详情页。</p>
+    </section>
+
+    <!-- ===== 电影详情视图（由 JS 渲染内容） ===== -->
+    <section id="view-detail" class="view">
+      <div id="detailContent"></div>
+    </section>
+
+    <!-- ===== 经典排行视图 ===== -->
+    <section id="view-rank" class="view">
+      <div class="section-title">
+        <h1>经典排行</h1>
+        <p>十部作品按口碑评分排座次：前三名站上领奖台，其余依次列队。点任意一部都能看完整介绍。</p>
+      </div>
+
+      <p class="board-cap">🏆 冠军领奖台</p>
+      <div class="podium" id="podium"></div>
+
+      <p class="board-cap">📋 第 4 – 10 名</p>
+      <div class="rank-board">
+        <div class="rank-board-head">
+          <span>名次</span><span></span><span>影片</span><span>口碑评分</span>
+        </div>
+        <div class="rank-list" id="rankList"></div>
+      </div>
+    </section>
+
+    <!-- ===== 观影清单视图 ===== -->
+    <section id="view-watchlist" class="view">
+      <div class="section-title">
+        <h1>我的观影清单</h1>
+        <p>在电影卡片上点「☆ 想看」就会存进这里，换设备前都保留着。</p>
+      </div>
+      <div class="movie-grid" id="watchGrid"></div>
+      <p class="empty-tip" id="watchEmpty">清单还是空的，去首页挑几部加进来吧。</p>
+    </section>
+
+    <!-- ===== 趣味互动视图 ===== -->
+    <section id="view-play" class="view">
+      <div class="section-title">
+        <h1>趣味互动</h1>
+        <p>两块小玩意：抽一个本命角色，或者做几道题看看你最像哪部片子。</p>
+      </div>
+
+      <div class="play-tabs">
+        <button class="play-tab active" data-play="draw">🎴 本命角色抽卡</button>
+        <button class="play-tab" data-play="quiz">🔮 人格测试</button>
+      </div>
+
+      <!-- 抽卡 -->
+      <div class="play-pane active" id="pane-draw">
+        <div class="draw-stage">
+          <div class="draw-main">
+            <div class="draw-row" id="drawRow"></div>
+            <p class="draw-pick-tip" id="drawPickTip">翻开三张，只能留一张 · 每次消耗 1 颗星尘</p>
+            <div class="draw-chosen" id="drawChosen"></div>
+          </div>
+
+          <div class="draw-side">
+            <div class="draw-stat"><span>星尘（抽一次用 1 颗）</span><b id="drawDust">3 / 6</b></div>
+            <div class="draw-stat"><span>已收集</span><b id="drawCount">0 / 10</b></div>
+            <p class="draw-tip">星尘怎么赚：看一部电影详情、或把片子加进观影清单，各 +1 颗。</p>
+            <button class="fun-btn" id="drawBtn">抽三张</button>
+            <div class="draw-gallery" id="drawGallery"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 人格测试 -->
+      <div class="play-pane" id="pane-quiz">
+        <div class="quiz-box" id="quizBox">
+          <div class="quiz-head">
+            <span class="quiz-step" id="quizStep">第 1 / 8 题</span>
+            <div class="quiz-progress" id="quizProgress"></div>
+          </div>
+          <h3 class="quiz-q" id="quizQ"></h3>
+          <div class="quiz-opts" id="quizOpts"></div>
+          <button class="quiz-back" id="quizBack">← 上一题</button>
+        </div>
+
+        <div class="quiz-result" id="quizResult">
+          <div class="quiz-card">
+            <div class="quiz-poster">
+              <img id="qrPoster" src="" alt="海报">
+              <span class="quiz-match" id="qrMatch"></span>
+            </div>
+            <div class="quiz-info">
+              <p class="quiz-lead">你的本命电影是</p>
+              <h3 id="qrTitle"></h3>
+              <p class="quiz-meta" id="qrMeta"></p>
+              <div class="quiz-tags" id="qrTags"></div>
+              <p class="quiz-quote" id="qrQuote"></p>
+              <p class="quiz-brief" id="qrBrief"></p>
+              <div class="quiz-second" id="qrSecond"></div>
+              <div class="quiz-actions">
+                <button class="fun-btn" id="qrGo">去看这部 →</button>
+                <button class="fun-btn ghost" id="qrAdd">☆ 加入清单</button>
+                <button class="fun-btn ghost" id="qrRetry">重新测一次</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 关于视图 ===== -->
+    <section id="view-about" class="view">
+      <div class="info-block">
+        <h2>关于本站</h2>
+        <p><strong>设计初衷：</strong>面向喜欢迪士尼动画、想快速了解一部电影的同学和影迷。</p>
+        <ul>
+          <li>解决的问题：影片信息零散，人物关系、剧情要点要翻很多网页才能凑齐。</li>
+          <li>带来的价值：按类型挑片，每部电影都有独立介绍页，剧情、人物、台词集中呈现。</li>
+          <li>站点主题：以梦幻粉紫色调呈现童话氛围，动效轻盈、浏览轻松。</li>
+        </ul>
+      </div>
+      <div class="info-block">
+        <h2>联系我们</h2>
+        <p>想推荐影片、提页面建议，或者发现哪个角色图片不太对，填一下下面这张表就行。</p>
+        <form class="contact-form" id="contactForm">
+          <div class="form-row">
+            <label>你的称呼
+              <input type="text" name="nickname" placeholder="怎么称呼你" required>
+            </label>
+            <label>邮箱 / 微信
+              <input type="text" name="contact" placeholder="方便联系你的方式" required>
+            </label>
+          </div>
+          <label class="form-full">想说的话
+            <textarea name="message" rows="4" placeholder="比如：想加《阿拉丁》、详情页字号有点小、某个头像想换一张……" required></textarea>
+          </label>
+          <div class="form-actions">
+            <button type="submit" class="form-btn">提交反馈</button>
+            <span class="form-tip" id="formTip"></span>
+          </div>
+        </form>
+      </div>
+<div class="info-block qr-block">
+        <div class="qr-text">
+          <h2>手机上看</h2>
+          <p>扫下面的码，就能在手机上打开本站，路上也能翻。</p>
+          <p class="qr-note">用手机相机或微信扫一扫</p>
+        </div>
+        <div class="qr-card">
+          <div class="qr-code">
+            <img src="图片/光影迪士尼-图片素材/二维码.jpg" alt="光影迪士尼本站二维码">
+          </div>
+          <p class="qr-cap">扫码查看本站</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 背景音乐：春日剪影，循环播放 -->
+  <audio id="bgmAudio" src="音乐/春日剪影.mp3" loop preload="auto"></audio>
+
+  <!-- 背景音乐开关 -->
+  <button id="bgmBtn" class="bgm-btn" title="播放背景音乐" aria-label="播放背景音乐">🎵</button>
+
+  <button id="backTop" class="back-top" title="回到顶部">↑</button>
+
+  <footer class="site-footer">
+    <p>🏰 光影迪士尼 · 童话永不落幕</p>
+  </footer>
+
+  <!-- 外部脚本文件 -->
+  <script src="期末.js"></script>
+<!-- asset-manifest: 供打包爬取，勿删 -->
+<div id="asset-manifest" style="position:absolute;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none" aria-hidden="true">
+  <img src="图片/光影迪士尼-图片素材/03_心灵奇旅/22号.jpg" alt="" loading="lazy" width="1" height="1">
+  <img src="图片/光影迪士尼-图片素材/02_狮子王/丁满.png" alt="" loading="lazy" width="1" height="1">
+  <img src="图片/光影迪士尼-图片素材/10_白雪公主/七个小矮人.png" alt="" loading="lazy" width="1" height="1">
+  <img src="图片/光影迪士尼-图片素材/03_心灵奇旅/乔·加德纳.jpg" alt="" loading="lazy" width="1" height="1">
+  <img src="图片/光影迪士尼-图片素材/08_灰姑娘/仙女教母.png" alt="" loading="lazy" width="1" height="1">
+  <img src="图片/光影迪士尼-图片素材/09_寻梦环游记/伊美尔达.png" alt="" loading="lazy" width="1" height="1">
+  <img src="图片/光影迪士尼-图片素材/09_寻梦环游记/但丁.png" alt="" loading="lazy" width="1" height="1">
+  <img src="图片/光影迪士尼-图片素材/01_冰雪奇缘/克里斯托夫.jpg" alt="" loading="lazy" width="1" height="1">
+  <img src="图片/光影迪士尼-图片素材/01_冰雪奇缘/冰雪奇缘_海报.jpg" alt="" loading="lazy" width="1" height="1">
+  <img src="图片/光影迪士尼-图片素材/02_狮子王/刀疤.png" alt="" loading="lazy" width="1" height="1">
+  <img src="图片/光影迪士尼-图片素材/06_美女与野兽/加斯顿.png" alt="" loading="lazy" width="1" height="1">
+  <img src="图片/光影迪士尼-图片素材/06_美女与野兽/卢米亚.png" alt="" loading="lazy" width="1" height="1">
+  <img src="图片/光影迪士尼-图片素材/09_寻梦环游记/可可曾祖母.png" alt="" loading="lazy" width="1" height="1">
+  <img src="图片/光影迪士尼-图片素材/04_星际宝贝/史迪奇.png" alt="" loading="lazy" width="1" height="1">
+  <img src="图片/光影迪士尼-图片素材/04_星际宝贝/咕咕舰长.png" alt="" loading="lazy" width="1" height="1">
+  <img src="图片/光影迪士尼-图片素材/03_心灵奇旅/多萝西娅.jpg" alt="" loading="lazy" width="1" height="1">
+  <img src="图片/光影迪士尼-图片素材/04_星际宝贝/大卫.jpg" alt="" loading="lazy" width="1" height="1">
+  <img src="图片/光影迪士尼-图片素材/02_狮子王/娜娜.png" alt="" loading="lazy" width="1" height="1">
+  <img src="图片/光影迪士尼-图片素材/04_星际宝贝/娜尼.png" alt="" loading="lazy" width="1" height="1">
+  <img src="图片/光影迪士尼-图片素材/01_冰雪奇缘/安娜.jpg" alt="" loading="lazy" width="1" height="1">
+  <img src="图片/光影迪士尼-图片素材/09_寻梦环游记/寻梦环游记_海报.jpg" alt="" loading="lazy" width="1" height="1">
+  <img src="图片/光影迪士尼-图片素材/06_美女与野兽/小茶杯奇奇.png" alt="" loading="lazy" width="1" height="1">
+  <img src="图片/光影迪士尼-图片素材/07_疯狂动物城/尼克.png" alt="" loading="lazy" width="1" height="1">
+  <img src="图片/光影迪士尼-图片素材/05_玩具总动员/巴斯光年.png" alt="" loading="lazy" width="1" height="1">
+  <img src="图片/光影迪士尼-图片素材/05_玩具总动员/弹簧狗.png" alt="" loading="lazy" width="1" height="1">
+  <img src="图片/光影迪士尼-图片素材/04_星际宝贝/强霸博士.png" alt="" loading="lazy" width="1" height="1">
+  <img src="图片/光影迪士尼-图片素材/02_狮子王/彭彭.png" alt="" loading="lazy" width="1" height="1">
+  <img src="图片/光影迪士尼-图片素材/09_寻梦环游记/德拉库斯.png" alt="" loading="lazy" width="1" height="1">
+  <img src="图片/光影迪士尼-图片素材/03_心灵奇旅/心灵奇旅_海报.jpg" alt="" loading="lazy" width="1" height="1">
+  <img src="图片/光影迪士尼-图片素材/05_玩具总动员/抱抱龙.png" alt="" loading="lazy" width="1" height="1">
+  <img src="图片/光影迪士尼-图片素材/01_冰雪奇缘/斯温.png" alt="" loading="lazy" width="1" height="1">
+  <img src="图片/光影迪士尼-图片素材/04_星际宝贝/星际宝贝_海报.jpg" alt="" loading="lazy" width="1" height="1">
+  <img src="图片/光影迪士尼-图片素材/02_狮子王/木法沙.png" alt="" loading="lazy" width="1" height="1">
+  <img src="图片/光影迪士尼-图片素材/07_疯狂动物城/朱迪.png" alt="" loading="lazy" width="1" height="1">
+  <img src="图片/光影迪士尼-图片素材/05_玩具总动员/杰西.png" alt="" loading="lazy" width="1" height="1">
+  <img src="图片/光影迪士尼-图片素材/01_冰雪奇缘/汉斯.jpg" alt="" loading="lazy" width="1" height="1">
+  <img src="图片/光影迪士尼-图片素材/05_玩具总动员/火腿猪.png" alt="" loading="lazy" width="1" height="1">
+  <img src="图片/光影迪士尼-图片素材/08_灰姑娘/灰姑娘-王子.png" alt="" loading="lazy" width="1" height="1">
+  <img src="图片/光影迪士尼-图片素材/08_灰姑娘/灰姑娘_海报.jpg" alt="" loading="lazy" width="1" height="1">
+  <img src="图片/光影迪士尼-图片素材/07_疯狂动物城/牛局长.png" alt="" loading="lazy" width="1" height="1">
+  <img src="图片/光影迪士尼-图片素材/02_狮子王/狮子王_海报.jpg" alt="" loading="lazy" width="1" height="1">
+  <img src="图片/光影迪士尼-图片素材/07_疯狂动物城/狮市长.png" alt="" loading="lazy" width="1" height="1">
+  <img src="图片/光影迪士尼-图片素材/10_白雪公主/猎人.png" alt="" loading="lazy" width="1" height="1">
+  <img src="图片/光影迪士尼-图片素材/05_玩具总动员/玩具总动员_海报.jpg" alt="" loading="lazy" width="1" height="1">
+  <img src="图片/光影迪士尼-图片素材/07_疯狂动物城/疯狂动物城_海报.jpg" alt="" loading="lazy" width="1" height="1">
+  <img src="图片/光影迪士尼-图片素材/10_白雪公主/白雪公主-王子.png" alt="" loading="lazy" width="1" height="1">
+  <img src="图片/光影迪士尼-图片素材/10_白雪公主/白雪公主.png" alt="" loading="lazy" width="1" height="1">
+  <img src="图片/光影迪士尼-图片素材/10_白雪公主/白雪公主_海报.jpg" alt="" loading="lazy" width="1" height="1">
+  <img src="图片/光影迪士尼-图片素材/03_心灵奇旅/科里.jpg" alt="" loading="lazy" width="1" height="1">
+  <img src="图片/光影迪士尼-图片素材/09_寻梦环游记/米格.png" alt="" loading="lazy" width="1" height="1">
+  <img src="图片/光影迪士尼-图片素材/08_灰姑娘/继母.png" alt="" loading="lazy" width="1" height="1">
+  <img src="图片/光影迪士尼-图片素材/07_疯狂动物城/羊副市长.png" alt="" loading="lazy" width="1" height="1">
+  <img src="图片/光影迪士尼-图片素材/06_美女与野兽/美女与野兽_海报.jpg" alt="" loading="lazy" width="1" height="1">
+  <img src="图片/光影迪士尼-图片素材/05_玩具总动员/胡迪.png" alt="" loading="lazy" width="1" height="1">
+  <img src="图片/光影迪士尼-图片素材/01_冰雪奇缘/艾莎.jpg" alt="" loading="lazy" width="1" height="1">
+  <img src="图片/光影迪士尼-图片素材/06_美女与野兽/茶壶太太.png" alt="" loading="lazy" width="1" height="1">
+  <img src="图片/光影迪士尼-图片素材/03_心灵奇旅/莉芭.jpg" alt="" loading="lazy" width="1" height="1">
+  <img src="图片/光影迪士尼-图片素材/04_星际宝贝/莉萝.png" alt="" loading="lazy" width="1" height="1">
+  <img src="图片/光影迪士尼-图片素材/08_灰姑娘/葛斯与杰克.png" alt="" loading="lazy" width="1" height="1">
+  <img src="图片/光影迪士尼-图片素材/06_美女与野兽/贝儿.png" alt="" loading="lazy" width="1" height="1">
+  <img src="图片/光影迪士尼-图片素材/09_寻梦环游记/赫克托.png" alt="" loading="lazy" width="1" height="1">
+  <img src="图片/光影迪士尼-图片素材/02_狮子王/辛巴.png" alt="" loading="lazy" width="1" height="1">
+  <img src="图片/光影迪士尼-图片素材/08_灰姑娘/辛德瑞拉.png" alt="" loading="lazy" width="1" height="1">
+  <img src="图片/光影迪士尼-图片素材/03_心灵奇旅/迪兹.jpg" alt="" loading="lazy" width="1" height="1">
+  <img src="图片/光影迪士尼-图片素材/10_白雪公主/邪恶王后.png" alt="" loading="lazy" width="1" height="1">
+  <img src="图片/光影迪士尼-图片素材/06_美女与野兽/野兽.png" alt="" loading="lazy" width="1" height="1">
+  <img src="图片/光影迪士尼-图片素材/07_疯狂动物城/闪电.png" alt="" loading="lazy" width="1" height="1">
+  <img src="图片/光影迪士尼-图片素材/01_冰雪奇缘/雪宝.jpg" alt="" loading="lazy" width="1" height="1">
+  <img src="图片/光影迪士尼-图片素材/10_白雪公主/魔镜.png" alt="" loading="lazy" width="1" height="1">
+  <img src="图片/光影迪士尼-图片素材/08_灰姑娘/鲁斯佛.png" alt="" loading="lazy" width="1" height="1">
+  <img src="图片/光影迪士尼-图片素材/二维码.jpg" alt="" loading="lazy" width="1" height="1"></div>
+</div>
+</body>
+</html>
